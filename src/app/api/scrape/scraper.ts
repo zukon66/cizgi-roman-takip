@@ -284,7 +284,7 @@ export async function scrapeProduct(url: string): Promise<ScrapedProduct | null>
         in_stock: checkStock(),
         source: 'FALLBACK',
       };
-    })()`)) as {
+    })()`)) as unknown as {
       name: string | null;
       image_url: string | null;
       price: number;
