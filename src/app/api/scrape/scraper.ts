@@ -117,7 +117,7 @@ export async function scrapeProduct(url: string): Promise<ScrapedProduct | null>
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
     await new Promise((r) => setTimeout(r, 2500));
 
-    const data = await page.evaluate(`(() => {
+    const data = (await page.evaluate(`(() => {
       const TRY = String.fromCharCode(0x20ba);
 
       function extractPrice(text) {
@@ -284,7 +284,13 @@ export async function scrapeProduct(url: string): Promise<ScrapedProduct | null>
         in_stock: checkStock(),
         source: 'FALLBACK',
       };
-    })()`);
+    })()`)) as {
+      name: string | null;
+      image_url: string | null;
+      price: number;
+      in_stock: boolean;
+      source: string;
+    };
 
     let finalPrice = data.price || 0;
     let finalName = data.name || "";
